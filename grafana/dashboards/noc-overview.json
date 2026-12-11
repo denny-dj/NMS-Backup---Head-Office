@@ -5,8 +5,8 @@
     "name": "noc-network-overview",
     "namespace": "default",
     "uid": "981c8e66-23d2-4450-bc1b-f971dc4a6681",
-    "resourceVersion": "1796951530652994",
-    "generation": 10,
+    "resourceVersion": "1796956870498019",
+    "generation": 20,
     "creationTimestamp": "2026-12-05T16:02:27Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "3545997959790592"
@@ -16,7 +16,7 @@
       "grafana.app/folder": "",
       "grafana.app/saved-from-ui": "Grafana v13.0.2 (3fcdbc5a)",
       "grafana.app/updatedBy": "user:eg6d7ozxpszk0d",
-      "grafana.app/updatedTimestamp": "2026-12-11T01:12:10Z"
+      "grafana.app/updatedTimestamp": "2026-12-11T02:41:10Z"
     }
   },
   "spec": {
@@ -198,6 +198,44 @@
               }
             }
           }
+        }
+      },
+      "panel-11": {
+        "kind": "Panel",
+        "spec": {
+          "id": 11,
+          "title": "",
+          "description": "",
+          "links": [],
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [],
+              "transformations": [],
+              "queryOptions": {}
+            }
+          },
+          "vizConfig": {
+            "kind": "VizConfig",
+            "group": "text",
+            "version": "13.0.2",
+            "spec": {
+              "options": {
+                "code": {
+                  "language": "plaintext",
+                  "showLineNumbers": false,
+                  "showMiniMap": false
+                },
+                "content": "<div style=\"display:flex; align-items:center; justify-content:space-between; padding:12px 24px; background:linear-gradient(90deg, #0b132b 0%, #1c2541 60%, #1e3a8a 100%); border-radius:8px; border-left:6px solid #38bdf8; box-shadow: 0 4px 12px rgba(0,0,0,0.4);\">\n  <div style=\"display:flex; align-items:center; gap:18px;\">\n    <div style=\"background:#ffffff; padding:6px 12px; border-radius:6px; display:flex; align-items:center; justify-content:center;\">\n      <img src=\"/public/img/logo-aps.png\" alt=\"APS Logo\" style=\"height:36px; width:auto; object-fit:contain;\" />\n    </div>\n    <div>\n      <div style=\"font-size:21px; font-weight:800; letter-spacing:1.2px; color:#f8fafc; line-height:1.2;\">CENTRALIZED NOC COMMAND CENTER</div>\n      <div style=\"font-size:12px; color:#94a3b8; margin-top:3px;\">PT Angkasa Pura Support (APS) — Core, Distribution &amp; Security Infrastructure</div>\n    </div>\n  </div>\n  <div style=\"display:flex; align-items:center; gap:14px;\">\n    <div style=\"text-align:right;\">\n      <div style=\"font-size:11px; color:#cbd5e1; text-transform:uppercase; letter-spacing:0.8px;\">Head Office Network</div>\n      <div style=\"font-size:12px; color:#38bdf8; font-weight:600;\">Polling Interval: 60s</div>\n    </div>\n    <span style=\"background:rgba(22, 163, 74, 0.2); border:1px solid #22c55e; color:#4ade80; padding:6px 14px; border-radius:20px; font-size:12px; font-weight:700; letter-spacing:0.5px;\">● ALL SYSTEMS OPERATIONAL</span>\n  </div>\n</div>",
+                "mode": "html"
+              },
+              "fieldConfig": {
+                "defaults": {},
+                "overrides": []
+              }
+            }
+          },
+          "transparent": true
         }
       },
       "panel-2": {
@@ -391,8 +429,27 @@
                         "name": "${DS_LIBRENMS}"
                       },
                       "spec": {
+                        "editorMode": "code",
                         "format": "table",
-                        "rawSql": "SELECT COUNT(*) AS down_count FROM devices WHERE status = 0 AND disabled = 0;"
+                        "rawQuery": true,
+                        "rawSql": "SELECT COUNT(*) AS value FROM devices WHERE disabled = 0 AND status = 0;",
+                        "sql": {
+                          "columns": [
+                            {
+                              "parameters": [],
+                              "type": "function"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "property": {
+                                "type": "string"
+                              },
+                              "type": "groupBy"
+                            }
+                          ],
+                          "limit": 50
+                        }
                       }
                     },
                     "refId": "A",
@@ -552,8 +609,27 @@
                         "name": "${DS_LIBRENMS}"
                       },
                       "spec": {
+                        "editorMode": "code",
                         "format": "table",
-                        "rawSql": "SELECT COUNT(*) AS ports_down FROM ports WHERE ifAdminStatus = 'up' AND ifOperStatus = 'down' AND disabled = 0 AND deleted = 0;"
+                        "rawQuery": true,
+                        "rawSql": "SELECT COUNT(*) AS value\r\nFROM ports p\r\nJOIN devices d ON p.device_id = d.device_id\r\nWHERE d.disabled = 0 \r\n  AND p.ignore = 0 \r\n  AND p.ifAdminStatus = 'up' \r\n  AND p.ifOperStatus != 'up'\r\n  AND (\r\n    (d.hostname LIKE '%fw%' AND p.ifName = 'port3') OR\r\n    (d.hostname LIKE '%crsw%' AND p.ifName IN ('GE1/0/1', '10GE1/0/3', '10GE1/0/4'))\r\n  );",
+                        "sql": {
+                          "columns": [
+                            {
+                              "parameters": [],
+                              "type": "function"
+                            }
+                          ],
+                          "groupBy": [
+                            {
+                              "property": {
+                                "type": "string"
+                              },
+                              "type": "groupBy"
+                            }
+                          ],
+                          "limit": 50
+                        }
                       }
                     },
                     "refId": "A",
@@ -594,12 +670,20 @@
                     "steps": [
                       {
                         "value": 0,
+                        "color": "yellow"
+                      },
+                      {
+                        "value": 0,
+                        "color": "green"
+                      },
+                      {
+                        "value": 1,
                         "color": "orange"
                       }
                     ]
                   },
                   "color": {
-                    "mode": "fixed",
+                    "mode": "thresholds",
                     "fixedColor": "orange"
                   }
                 },
@@ -654,7 +738,7 @@
                         }
                       }
                     },
-                    "refId": "device",
+                    "refId": "devices",
                     "hidden": false
                   }
                 },
@@ -927,6 +1011,19 @@
             "spec": {
               "x": 0,
               "y": 0,
+              "width": 24,
+              "height": 3,
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-11"
+              }
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "x": 0,
+              "y": 3,
               "width": 4,
               "height": 4,
               "element": {
@@ -939,7 +1036,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 4,
-              "y": 0,
+              "y": 3,
               "width": 4,
               "height": 4,
               "element": {
@@ -952,7 +1049,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 8,
-              "y": 0,
+              "y": 3,
               "width": 4,
               "height": 4,
               "element": {
@@ -965,7 +1062,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 12,
-              "y": 0,
+              "y": 3,
               "width": 4,
               "height": 4,
               "element": {
@@ -978,7 +1075,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 16,
-              "y": 0,
+              "y": 3,
               "width": 4,
               "height": 4,
               "element": {
@@ -991,7 +1088,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 20,
-              "y": 0,
+              "y": 3,
               "width": 4,
               "height": 4,
               "element": {
@@ -1004,7 +1101,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 4,
+              "y": 7,
               "width": 17,
               "height": 11,
               "element": {
@@ -1017,7 +1114,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 17,
-              "y": 4,
+              "y": 7,
               "width": 7,
               "height": 11,
               "element": {
@@ -1030,7 +1127,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 0,
-              "y": 15,
+              "y": 18,
               "width": 11,
               "height": 7,
               "element": {
@@ -1043,7 +1140,7 @@
             "kind": "GridLayoutItem",
             "spec": {
               "x": 11,
-              "y": 15,
+              "y": 18,
               "width": 13,
               "height": 7,
               "element": {
