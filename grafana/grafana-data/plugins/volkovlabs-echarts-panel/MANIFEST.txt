@@ -1,0 +1,39 @@
+-----BEGIN PGP SIGNED MESSAGE-----
+Hash: SHA512
+
+{
+  "manifestVersion": "2.0.0",
+  "signatureType": "community",
+  "signedByOrg": "grafana",
+  "signedByOrgName": "Grafana Labs",
+  "plugin": "volkovlabs-echarts-panel",
+  "version": "7.3.0",
+  "time": 1793713977331,
+  "keyId": "7e4d0c6a708866e7",
+  "files": {
+    "README.md": "c64f8dc239fb663fd6c57f1fb623d3dab794b7d4ded5658ad2e38d58ff4fe7ae",
+    "CHANGELOG.md": "dbfbf463bcddea17c7de3d6bcdce6f662c4e9a971bd1461d9b6580ec314571a5",
+    "plugin.json": "9abf601cda9dcb2bd009082240557444fe5e75c5e8297b13224e3226f2571583",
+    "module.js": "f56297e84aff2e6516eabe67e08061eb7c8712c85db1d8ec12c06a48820dd10d",
+    "img/logo.svg": "135b0a0ee0616fd0574641df59a4d51e7c0edd688e1db3a5743c419febeefd06",
+    "img/dashboard.png": "53b9532dfcbb87b7fe1ce8839c81903395c080a3ea26174dc970dce50d6764ce",
+    "img/examples.png": "314ed38b5f8565e47bdbfedfcd2bdd92fc5adb02e6d23265dd70fad2a0832aed",
+    "LICENSE": "6ec12926d6478d895ccec681c3739c170a88773d6c54d0a57e46682ae6f0adc0",
+    "maps/world.json": "4c9e872b430c3313ce758ffd75b1b38c12ef490a732c0101568903726e0fec08",
+    "maps/USA.json": "7eb797cebe5d24563fbb7b673b5123f3e12d5e233514399d6b74c5a405c4e15d",
+    "module.js.LICENSE.txt": "b6698b0a675492f351422867a701884ed32666501a3ad3c3f0728854fdfdfbb7",
+    "156.js.map": "66dc3c93167c6899fa163ad2fcf9d93341e95525c290818afc5bfc3bee1102cd",
+    "156.js": "18c62359ef8fd8a8192732c1188972e021999a3f8a1a9cd4fe3f949466bd54b6",
+    "module.js.map": "7a37b4647bd1549d18fab96b4562958318bbfa56d542dd2561187b832908a0a7"
+  }
+}
+-----BEGIN PGP SIGNATURE-----
+
+wsA+BAETCgBtBYJq6ec5CRB+TQxqcIhm50UUAAAAAAAcACBzYWx0QG5vdGF0
+aW9ucy5vcGVucGdwanMub3JngcEQPg7QT83RH0s/Iuf5tcANm2gMMoEtGIPd
+pGQM0dUWIQTzOyW2kQdOhGNlcPN+TQxqcIhm5wAA5uQCCQFXIuWWLn8IxwkF
+vFbOqOIKO02QB5Dj3LyL8e6S+lCDxA786C7Xn10g/EN341Wcs9iwW8DoTT+4
+XuhS5R17WTp9QwIIrk7nuuxqQZl15V7wPERuMhilYFX/2zdQUdsXNlsRSMl0
+FQX4S1I5tcuXLurGO2jWQBTaeEs0hQMDpZ2lMF8QhMQ=
+=wGXe
+-----END PGP SIGNATURE-----

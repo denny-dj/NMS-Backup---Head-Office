@@ -1,0 +1,84 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: netbox_postgres
+    restart: always
+    env_file:
+      - .env
+    volumes:
+      - ./postgres-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: netbox_redis
+    restart: always
+    command:
+      - sh
+      - -c
+      - redis-server --appendonly yes --requirepass $$REDIS_PASSWORD
+    env_file:
+      - .env
+    volumes:
+      - ./redis-data:/data
+
+  redis-cache:
+    image: redis:7.2-alpine
+    container_name: netbox_redis_cache
+    restart: always
+    command:
+      - sh
+      - -c
+      - redis-server --requirepass $$REDIS_PASSWORD
+    env_file:
+      - .env
+
+  netbox:
+    image: netboxcommunity/netbox:latest
+    container_name: netbox
+    restart: always
+    depends_on:
+      - postgres
+      - redis
+      - redis-cache
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_CACHE_HOST: redis-cache
+      REDIS_CACHE_PASSWORD: ${REDIS_PASSWORD}
+      SKIP_SUPERUSER: "false"
+    ports:
+      - "8001:8080"
+    volumes:
+      - ./netbox-media:/opt/netbox/netbox/media
+
+  netbox-worker:
+    image: netboxcommunity/netbox:latest
+    container_name: netbox_worker
+    restart: always
+    depends_on:
+      - netbox
+    command:
+      - /opt/netbox/venv/bin/python
+      - /opt/netbox/netbox/manage.py
+      - rqworker
+    env_file:
+      - .env
+    environment:
+      DB_HOST: postgres
+      DB_NAME: ${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      REDIS_HOST: redis
+      REDIS_PASSWORD: ${REDIS_PASSWORD}
+      REDIS_CACHE_HOST: redis-cache
+      REDIS_CACHE_PASSWORD: ${REDIS_PASSWORD}
+    volumes:
+      - ./netbox-media:/opt/netbox/netbox/media
